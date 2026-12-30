@@ -1,0 +1,22 @@
+meta {
+  name: Take a screenshot of a web page
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tools/web_screenshot
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "url": "https://example.com",
+    "fullPage": true
+  }
+}
+
+docs {
+  Take a picture of a web page: the visible part, or the whole page with `fullPage`. Returns a link to the picture. Costs 2 credits per call.
+}

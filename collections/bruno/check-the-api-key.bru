@@ -1,0 +1,15 @@
+meta {
+  name: Check the API key
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/me
+  body: none
+  auth: inherit
+}
+
+docs {
+  The key's name, what it may do, and its limits. Free, so it is the call that tests a connection.
+}

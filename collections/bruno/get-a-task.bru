@@ -1,0 +1,15 @@
+meta {
+  name: Get a task
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/agent/{{jobId}}
+  body: none
+  auth: inherit
+}
+
+docs {
+  The status of a task and, once it has ended, its result. Ask every few seconds while the status is `running`.
+}

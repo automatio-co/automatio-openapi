@@ -1,0 +1,21 @@
+meta {
+  name: Read a web page
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tools/web_read_url
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "url": "https://example.com"
+  }
+}
+
+docs {
+  Read a web page and return its main content as Markdown. Costs 1 credit per call.
+}

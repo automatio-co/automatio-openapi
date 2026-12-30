@@ -1,0 +1,52 @@
+# Automatio API. Set AUTOMATIO_API_KEY in your environment or in a .env file beside this one.
+# Make a key at https://automatio.ai/integrations?tab=api-keys
+@baseUrl = https://automatio.ai
+
+### Check the API key
+GET {{baseUrl}}/api/v1/me
+Authorization: Bearer {{$processEnv AUTOMATIO_API_KEY}}
+
+### Run a task
+# @name task
+POST {{baseUrl}}/api/v1/agent
+Authorization: Bearer {{$processEnv AUTOMATIO_API_KEY}}
+Content-Type: application/json
+
+{
+  "goal": "Compare the opening hours of the three largest public libraries in Tallinn. Name your sources.",
+  "idempotencyKey": "{{$guid}}"
+}
+
+### Get a task
+# @ref task
+GET {{baseUrl}}/api/v1/agent/{{task.jobId}}
+Authorization: Bearer {{$processEnv AUTOMATIO_API_KEY}}
+
+### Search the web
+POST {{baseUrl}}/api/v1/tools/web_search
+Authorization: Bearer {{$processEnv AUTOMATIO_API_KEY}}
+Content-Type: application/json
+
+{
+  "query": "public libraries in Tallinn opening hours",
+  "country": "ee"
+}
+
+### Read a web page
+POST {{baseUrl}}/api/v1/tools/web_read_url
+Authorization: Bearer {{$processEnv AUTOMATIO_API_KEY}}
+Content-Type: application/json
+
+{
+  "url": "https://example.com"
+}
+
+### Take a screenshot of a web page
+POST {{baseUrl}}/api/v1/tools/web_screenshot
+Authorization: Bearer {{$processEnv AUTOMATIO_API_KEY}}
+Content-Type: application/json
+
+{
+  "url": "https://example.com",
+  "fullPage": true
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Search the web
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tools/web_search
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "query": "public libraries in Tallinn opening hours",
+    "country": "ee"
+  }
+}
+
+docs {
+  Search the web. Returns a ranked list of titles, addresses and short previews. Use "Read a web page" for the text of a result. Costs 1 credit per call.
+}

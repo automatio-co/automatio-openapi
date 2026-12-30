@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "name": "Automatio",
+  "variables": [
+    {
+      "key": "baseUrl",
+      "value": "https://automatio.ai",
+      "secret": false
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "secret": false
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "secret": false
+    }
+  ]
+}

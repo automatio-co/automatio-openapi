@@ -1,0 +1,26 @@
+meta {
+  name: Run a task
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/agent
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "goal": "Compare the opening hours of the three largest public libraries in Tallinn. Name your sources.",
+    "idempotencyKey": "{{$guid}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("jobId", res.body.jobId);
+}
+
+docs {
+  Give the agent a goal in plain words. It searches the web, reads pages and uses the tools the key allows, then writes the result. Answers 202 with a `jobId`; read the result at /api/v1/agent/{jobId}. Needs a key with agent runs.
+}
